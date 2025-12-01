@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Agenda da Vanderleia - Cabeleireira</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Fonte Google (toque feminino e sofisticado) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link 
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" 
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-wrapper">
+    <header>
+        <div class="brand">
+            <div class="brand-logo">V</div>
+            <div class="brand-text">
+                <h1>Agenda Vanderleia</h1>
+                <p>Transformando o seu dia com cuidado, beleza e pontualidade.</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="tag-pill">
+                <span class="tag-dot"></span>
+                Atendimento com hora marcada
+            </div>
+            <button class="btn btn-outline btn-sm" id="openAdminLoginBtn">
+                Acesso administrativo
+            </button>
+        </div>
+    </header>
+
+    <main class="main-layout">
+        <!-- COLUNA ESQUERDA – AGENDAMENTOS & FEEDBACK -->
+        <section class="card" id="agendamentoCard">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Novo agendamento</h2>
+                    <p class="card-subtitle">Preencha os dados abaixo para reservar o seu horário.</p>
+                </div>
+            </div>
+
+            <form id="agendamentoForm" autocomplete="off">
+                <div class="form-row">
+                    <div>
+                        <label for="nome">Nome da cliente</label>
+                        <input type="text" id="nome" required />
+                    </div>
+                    <div>
+                        <label for="telefone">Telefone (WhatsApp)</label>
+                        <input type="tel" id="telefone" placeholder="55DDDNÚMERO" required />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="data">Data</label>
+                        <input type="date" id="data" required />
+                    </div>
+                    <div>
+                        <label for="hora">Horário</label>
+                        <input type="time" id="hora" required />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="servico">Serviço</label>
+                        <select id="servico" required>
+                            <option value="">Selecione</option>
+                            <option value="Corte Masculino">Corte Masculino</option>
+                            <option value="Corte feminino">Corte feminino</option>
+                            <option value="Coloração">Coloração</option>
+                            <option value="Mechas / Luzes">Mechas / Luzes</option>
+                            <option value="Escova / Penteado">Escova / Penteado</option>
+                            <option value="Progressiva / Alisamento">Progressiva / Alisamento</option>
+                            <option value="Tratamento capilar">Tratamento capilar</option>
+                            <option value="Manicure & Pedicure">Manicure & Pedicure</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="duracao">Duração (min)</label>
+                        <input type="number" id="duracao" min="15" step="15" value="60" required />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="observacoes">Observações (opcional)</label>
+                    <textarea id="observacoes" placeholder="Referência de cor, tipo de cabelo, etc."></textarea>
+                </div>
+
+                <div class="info-text">
+                    O sistema evita conflitos de horário automaticamente. Você receberá a confirmação
+                    abaixo em caso de sucesso.
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <input id="autoOpenWa" type="checkbox" />
+                        <label for="autoOpenWa" style="font-size:0.85rem;color:var(--muted)">Abrir WhatsApp automaticamente</label>
+                    </div>
+                    <button type="submit" id="btnAgendar" class="btn btn-primary">
+                        Agendar horário
+                    </button>
+                </div>
+
+                <div id="mensagemAgendamento" class="message" style="display:none;margin-top:10px;"></div>
+            </form>
+
+            <hr />
+
+            <h3 class="card-section-title">Promoções para você</h3>
+            <div id="clientPromotions" class="list"></div>
+
+            <hr />
+
+            <h3 class="card-section-title">Agendamentos do dia</h3>
+            <div class="info-text" id="textoDiaAtual"></div>
+
+            <div class="list" id="listaAgendamentos"></div>
+            <div class="empty-state" id="semAgendamentosMsg" style="display:none;">
+                Nenhum agendamento para este dia ainda.
+            </div>
+
+            <hr />
+
+            <h3 class="card-section-title">Feedback das clientes</h3>
+            <p class="info-text">
+                Conte como foi sua experiência. Sua opinião ajuda a manter a excelência do atendimento.
+            </p>
+
+            <form id="feedbackForm" style="margin-top:6px">
+                <div class="form-row">
+                    <div>
+                        <label for="fbNome">Seu nome</label>
+                        <input id="fbNome" type="text" />
+                    </div>
+                    <div>
+                        <label for="fbNota">Nota (1-5)</label>
+                        <select id="fbNota">
+                            <option value="5">5 — Excelente</option>
+                            <option value="4">4 — Muito bom</option>
+                            <option value="3">3 — Bom</option>
+                            <option value="2">2 — Ruim</option>
+                            <option value="1">1 — Péssimo</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="fbTexto">Comentário</label>
+                    <textarea id="fbTexto" placeholder="Como foi o atendimento?"></textarea>
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+                    <button type="submit" class="btn btn-outline">Enviar feedback</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- COLUNA DIREITA – ADMIN / PAINEL (ESCONDIDO ATÉ AUTENTICAÇÃO) -->
+        <aside class="card admin-wrapper" id="adminWrapper" style="height:100%; display:none;">
+            <div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <h3 class="card-title">Painel</h3>
+                        <p class="card-subtitle">Visão rápida e ações (somente administrador)</p>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <button id="exportCsv" class="btn btn-outline btn-sm">Exportar CSV</button>
+                        <button id="openLoginSmall" class="btn btn-primary btn-sm">Sair (logout)</button>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px">
+                    <div class="tabs" role="tablist">
+                        <button class="tab active" data-panel="clientes">Clientes</button>
+                        <button class="tab" data-panel="feedbacks">Feedback</button>
+                        <button class="tab" data-panel="historico">Histórico</button>
+                        <button class="tab" data-panel="promocoes">Promoções</button>
+                    </div>
+
+                    <!-- Clientes -->
+                    <div id="clientes" class="admin-section active">
+                        <div class="card-section-title">Próximos agendamentos (admin)</div>
+                        <div class="list" id="miniLista"></div>
+                    </div>
+
+                    <!-- Feedbacks -->
+                    <div id="feedbacks" class="admin-section">
+                        <div class="card-section-title">Últimos feedbacks</div>
+                        <div class="feedback-list" id="feedbackList"></div>
+                    </div>
+
+                    <!-- Histórico -->
+                    <div id="historico" class="admin-section">
+                        <div class="card-section-title">Agendamentos passados</div>
+                        <div class="list" id="historicoList"></div>
+                    </div>
+
+                    <!-- Promoções -->
+                    <div id="promocoes" class="admin-section">
+                        <div class="card-section-title">Promoções ativas</div>
+                        <div class="promo-item" style="margin-top:8px">
+                            <div class="promo-text" id="promoText">Nenhuma promoção cadastrada.</div>
+                        </div>
+
+                        <div style="margin-top:10px">
+                            <label for="novaPromocao">Nova promoção</label>
+                            <textarea id="novaPromocao"></textarea>
+                            <div style="display:flex;justify-content:flex-end;margin-top:6px">
+                                <button id="salvarPromo" class="btn btn-primary btn-sm">Salvar promoção</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+    </main>
+</div>
+
+<!-- Modal admin -->
+<div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+        <h2>Acesso administrativo</h2>
+        <p class="info-text">Digite a senha para acessar o painel administrativo.</p>
+        <input id="adminSenha" type="password" placeholder="Senha" />
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+            <button id="modalClose" class="btn btn-ghost">Cancelar</button>
+            <button id="modalLoginBtn" class="btn btn-primary">Entrar</button>
+        </div>
+        <div id="modalMsg" class="message" style="display:none;margin-top:8px;"></div>
+    </div>
+</div>
+
+<!-- WhatsApp modal -->
+<div class="modal-backdrop" id="waBackdrop" style="z-index:60;display:none;">
+    <div class="modal wa-modal" role="dialog" aria-modal="true">
+        <h2>Confirmação WhatsApp</h2>
+        <p class="info-text" id="waSubtitle">Confira a mensagem antes de enviar</p>
+        <label for="waMessage">Mensagem</label>
+        <textarea id="waMessage"></textarea>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px">
+            <div style="display:flex;gap:8px">
+                <button id="waOpenBtn" class="btn btn-primary">Abrir WhatsApp</button>
+                <button id="waCopyBtn" class="btn btn-outline">Copiar mensagem</button>
+            </div>
+            <button id="waCloseBtn" class="btn btn-ghost">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
